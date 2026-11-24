@@ -1,3 +1,4 @@
+import json
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
@@ -15,6 +16,12 @@ def traitement():
     titre = request.form["titre"]
     annee = request.form["annee"]
     return render_template("resultat.html", titre=titre, annee=annee)
+
+@app.route("/films")
+def films():
+    with open("videotheque_test.json", encoding="utf-8") as f:
+        data = json.load(f)
+    return render_template("films.html", films=data["films"])
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)

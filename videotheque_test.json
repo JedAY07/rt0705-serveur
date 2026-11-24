@@ -1,0 +1,25 @@
+{
+  "films": [
+    {
+      "id": 1,
+      "titre": "Pulp Fiction",
+      "annee": 1994,
+      "support": "numerique",
+      "realisateur": {"nom": "Tarantino", "prenom": "Quentin"},
+      "acteurs": [
+        {"nom": "Travolta", "prenom": "John"},
+        {"nom": "Thurman", "prenom": "Uma"}
+      ]
+    },
+    {
+      "id": 2,
+      "titre": "Ran",
+      "annee": 1985,
+      "support": "physique",
+      "realisateur": {"nom": "Kurosawa", "prenom": "Akira"},
+      "acteurs": [
+        {"nom": "Nakadai", "prenom": "Tatsuya"}
+      ]
+    }
+  ]
+}
