@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Résultat</title></head>
+<body>
+  <h1>Film reçu</h1>
+  {% if titre %}
+    <p>Titre : <strong>{{ titre }}</strong></p>
+    <p>Année : {{ annee }}</p>
+  {% else %}
+    <p>Aucun titre reçu.</p>
+  {% endif %}
+  <a href="/formulaire">Retour au formulaire</a>
+</body>
+</html>
