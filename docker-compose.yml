@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    image: rt0705-flask
+    container_name: api
+    volumes:
+      - ../API:/app
+    ports:
+      - "5001:5000"
+
+  serveur:
+    image: rt0705-flask
+    container_name: serveur
+    volumes:
+      - .:/app
+    ports:
+      - "5000:5000"
+    environment:
+      - API_URL=http://api:5000
+    depends_on:
+      - api
