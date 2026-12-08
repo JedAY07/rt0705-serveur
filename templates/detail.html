@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titre %}{{ film.titre }}{% endblock %}
+{% block contenu %}
+<div class="fiche">
+  {% if film.affiche %}
+    <img src="{{ film.affiche }}" alt="Affiche de {{ film.titre }}" class="affiche">
+  {% else %}
+    <div class="sans-affiche grand">🎬</div>
+  {% endif %}
+  <div>
+    <h1>{{ film.titre }} ({{ film.annee }})</h1>
+    <p><strong>Réalisateur :</strong> {{ film.realisateur.prenom }} {{ film.realisateur.nom }}</p>
+    <p><span class="badge {{ film.support }}">{{ 'Numérique' if film.support == 'numerique' else 'Physique' }}</span></p>
+    {% if film.synopsis %}<p class="synopsis">{{ film.synopsis }}</p>{% endif %}
+    <p><strong>Acteurs :</strong></p>
+    <ul>
+      {% for acteur in film.acteurs %}
+        <li>{{ acteur.prenom }} {{ acteur.nom }}</li>
+      {% else %}
+        <li>Aucun acteur renseigné.</li>
+      {% endfor %}
+    </ul>
+    <a href="{{ url_for('modifier', film_id=film.id) }}" class="bouton">Modifier</a>
+    <form method="POST" action="{{ url_for('supprimer', film_id=film.id) }}" class="inline"
+          onsubmit="return confirm('Supprimer ce film ?');">
+      <button type="submit" class="danger">Supprimer</button>
+    </form>
+    <p><a href="{{ url_for('index') }}">← Retour à la liste</a></p>
+  </div>
+</div>
+{% endblock %}

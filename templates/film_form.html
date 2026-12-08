@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>{% if film %}Modifier « {{ film.titre }} »{% else %}Ajouter un film{% endif %}</h1>
+<form method="POST"
+      action="{% if film %}{{ url_for('modifier', film_id=film.id) }}{% else %}{{ url_for('ajouter') }}{% endif %}">
+  <label>Titre <input type="text" name="titre" required value="{{ film.titre if film }}"></label>
+  <label>Année <input type="number" name="annee" required value="{{ film.annee if film }}"></label>
+  <label>Support
+    <select name="support">
+      <option value="numerique" {% if film and film.support == 'numerique' %}selected{% endif %}>Numérique</option>
+      <option value="physique" {% if film and film.support == 'physique' %}selected{% endif %}>Physique</option>
+    </select>
+  </label>
+  <label>Prénom du réalisateur <input type="text" name="real_prenom" required value="{{ film.realisateur.prenom if film }}"></label>
+  <label>Nom du réalisateur <input type="text" name="real_nom" required value="{{ film.realisateur.nom if film }}"></label>
+  <label>Acteurs (séparés par des virgules)
+    <input type="text" name="acteurs" placeholder="John Travolta, Uma Thurman"
+           value="{% if film %}{% for a in film.acteurs %}{{ a.prenom }} {{ a.nom }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}">
+  </label>
+  <label>URL de l'affiche
+    <input type="url" name="affiche" placeholder="https://..." value="{{ film.affiche if film }}">
+  </label>
+  <label>Synopsis
+    <textarea name="synopsis" rows="4">{{ film.synopsis if film }}</textarea>
+  </label>
+  <button type="submit">Enregistrer</button>
+  <a href="{{ url_for('index') }}">Annuler</a>
+</form>
+{% endblock %}

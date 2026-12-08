@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Mes films ({{ films|length }})</h1>
+<form method="GET" action="{{ url_for('index') }}" class="recherche">
+  <input type="text" name="titre" placeholder="Rechercher un titre" value="{{ titre }}">
+  <select name="support">
+    <option value="">Tous les supports</option>
+    <option value="numerique" {% if support == 'numerique' %}selected{% endif %}>Numérique</option>
+    <option value="physique" {% if support == 'physique' %}selected{% endif %}>Physique</option>
+  </select>
+  <button type="submit">Filtrer</button>
+  <a href="{{ url_for('index') }}">Réinitialiser</a>
+</form>
+
+<div class="grille">
+  {% for film in films %}
+  <a class="carte" href="{{ url_for('detail', film_id=film.id) }}">
+    {% if film.affiche %}
+      <img src="{{ film.affiche }}" alt="Affiche de {{ film.titre }}">
+    {% else %}
+      <div class="sans-affiche">🎬</div>
+    {% endif %}
+    <div class="infos">
+      <strong>{{ film.titre }}</strong>
+      <span>{{ film.annee }} · {{ film.realisateur.prenom }} {{ film.realisateur.nom }}</span>
+      <span class="badge {{ film.support }}">{{ 'Numérique' if film.support == 'numerique' else 'Physique' }}</span>
+    </div>
+  </a>
+  {% else %}
+  <p>Aucun film trouvé.</p>
+  {% endfor %}
+</div>
+{% endblock %}
